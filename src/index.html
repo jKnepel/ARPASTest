@@ -11,15 +11,13 @@
             height: 100%;
             width: 100%;
             background-color: black;
-            overflow: hidden;
             display: flex;
-            justify-content: center;
             align-items: center;
-            flex-direction: column; /* Stack iframe and buttons vertically */
+            flex-direction: column;
         }
 
         iframe {
-            width: 50%;
+            width: 100%;
             height: auto;
             aspect-ratio: 16 / 9;
             border: none;
@@ -27,24 +25,17 @@
 
         .button-container {
             display: flex;
-            flex-direction: column; /* Stack buttons in two rows */
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 20px; /* Space between the rows */
+            gap: 20px;
             margin-top: 20px;
         }
 
-        .top-row {
+        .row {
             display: flex;
             justify-content: center;
             width: 100%;
-        }
-
-        .bottom-row {
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            gap: 20px; /* Space between the buttons */
         }
 
         button {
@@ -58,17 +49,14 @@
 
 <body>
     <!-- Embed the Three.js scene as an iframe -->
-    <iframe id="threejs-iframe" src="threejs_scene.html"></iframe>
+    <iframe id="threejs-iframe" src="threejs.html"></iframe>
 
     <!-- Button controls -->
     <div class="button-container">
-        <!-- Top Row with "Up" button -->
-        <div class="top-row">
+        <div class="row">
             <button onclick="directionalInput('up')">&uarr;</button>
         </div>
-
-        <!-- Bottom Row with "Left", "Down", "Right" buttons -->
-        <div class="bottom-row">
+        <div class="row" style="gap: 20px">
             <button onclick="directionalInput('left')">&larr;</button>
             <button onclick="directionalInput('down')">&darr;</button>
             <button onclick="directionalInput('right')">&rarr;</button>
@@ -76,10 +64,7 @@
     </div>
 
     <script>
-        // Reference to the iframe
         const iframe = document.getElementById('threejs-iframe').contentWindow;
-
-        // Function to send a message to the iframe to move the cube
         function directionalInput(direction) {
             iframe.postMessage({ action: 'directionalInput', direction: direction }, '*');
         }

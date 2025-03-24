@@ -1,9 +1,15 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+    root: 'src',
+    build: { outDir: '../dist' },
+    publicDir: 'public',
     server: {
-        open: true, // Automatically opens the browser
-        port: 5173, // Default port
+        open: true,
+        host: '0.0.0.0',
+        port: 3000,
+        allowedHosts: [ // add your ngrok hosts here
+            
+        ]
     },
-    base: './', // Ensures proper path handling
 });
